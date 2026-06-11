@@ -1,0 +1,4 @@
+node_modules/
+postgres-data/
+laravel/metabase-data/
+nextjs/node_modules/

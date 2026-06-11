@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<Schema name="schpengabdian" description="Fakta Pengabdian">
+<!--
+  == This software is subject to the terms of the Eclipse Public License v1.0
+  == Agreement, available at the following URL:
+  == http://www.eclipse.org/legal/epl-v10.html.
+  == You must accept the terms of that agreement to use this software.
+  ==
+  == Copyright (C) 2000-2005 Julian Hyde
+  == Copyright (C) 2005-2011 Pentaho and others
+  == All Rights Reserved.
+  -->
+
+<!-- Shared dimensions -->
+
+  
+
+<!-- Pengabdian -->
+<Cube name="schpengabdian" description="Fakta Pengabdian" defaultMeasure="usulan_anggaran">
+    <Table name="fact_pengabdian" schema="dwbi"/>
+
+  <Dimension name="Semester" foreignKey ="sk_semester">
+      <Hierarchy hasAll="true" allMemberName="All semester" primaryKey ="sk_semester">
+          <Table name="dim_semester" schema="dwbi"/>      
+          <Level name="Periode" column="periode"/>
+          <Level name="Semester" column="nama_semester"/>
+      </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Skim" foreignKey="sk_skim">
+    <Hierarchy hasAll="true" allMemberName="All Skim" primaryKey="sk_skim">
+        <Table name="dim_skim" schema="dwbi"/>
+        <Level name="Jenis Skim" column="jenis_skim"/>     
+        <Level name="Kategori" column="kategori"/>
+        <Level name="Sub Kategori" column="sub_kategori"/>
+        <Level name="Nama Skim" column="nama_skim"/>      
+    </Hierarchy>
+</Dimension>
+
+<Dimension name="Bidang Fokus" foreignKey="sk_bidang_fokus">
+    <Hierarchy hasAll="true" allMemberName="All Bidang Fokus" primaryKey="sk_bidang_fokus">
+        <Table name="dim_bidang_fokus" schema="dwbi"/>
+        <Level name="Jenis Fokus" column="jenis"/> 
+        <Level name="Nama Bidang" column="nama_bidang" uniqueMembers="true"/>        
+    </Hierarchy>
+</Dimension>
+
+<Dimension name="Status" foreignKey="sk_status_litdimas">
+    <Hierarchy hasAll="true" allMemberName="All Status" primaryKey="sk_status_litdimas">
+        <Table name="dim_status_usulan_litdimas" schema="dwbi"/>        
+        <Level name="Kategori Status" column="kategori_status"/>
+        <Level name="Status Usulan" column="status_usulan"/>        
+    </Hierarchy>
+</Dimension>
+
+<Dimension name="Dosen" foreignKey="sk_dosen">
+    <Hierarchy hasAll="true" allMemberName="All Dosen" primaryKey="sk_dosen">
+        <Table name="dim_dosen" schema="dwbi"/>        
+        <Level name="Status Dosen" column="status_dosen"/>
+        <Level name="Nama Dosen" column="nama_dosen" hideMemberIf="Never"/>        
+    </Hierarchy>
+</Dimension>
+    <Measure name="Durasi Kegiatan" column="durasi_kegiatan" aggregator="sum" formatString="#,###"/>
+    <Measure name="AVG Usulan Anggaran" column="usulan_anggaran" aggregator="avg" formatString="#,###"/>
+  </Cube>
+
+</Schema>

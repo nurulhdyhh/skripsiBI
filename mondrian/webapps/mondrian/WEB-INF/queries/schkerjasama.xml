@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<Schema name="schkerjasama" description="Fakta Kerjasama">
+<!--
+  == This software is subject to the terms of the Eclipse Public License v1.0
+  == Agreement, available at the following URL:
+  == http://www.eclipse.org/legal/epl-v10.html.
+  == You must accept the terms of that agreement to use this software.
+  ==
+  == Copyright (C) 2000-2005 Julian Hyde
+  == Copyright (C) 2005-2011 Pentaho and others
+  == All Rights Reserved.
+  -->
+
+<!-- Shared dimensions -->
+
+
+<!-- Kerjasama -->
+<Cube name="schkerjasama" description="Fakta Kerjasama" defaultMeasure="anggaran">
+    <Table name="fact_kerjasama" schema="dwbi"/>
+
+    <Dimension name="Time" foreignKey="sk_time">
+        <Hierarchy hasAll="true" allMemberName="All Times" primaryKey="sk_time">
+            <Table name="dim_time" schema="dwbi"/>
+            <Level name="Tahun" column="tahun" type="Numeric" uniqueMembers="true" levelType="TimeYears"/>
+            <Level name="Bulan" column="nama_bulan" uniqueMembers="false" levelType="TimeMonths"/>
+        </Hierarchy>
+    </Dimension>
+
+  <Dimension name="Tingkatan" foreignKey="sk_tingkatan">
+    <Hierarchy hasAll="true" allMemberName="All Tingkatan" primaryKey="sk_tingkatan">
+        <Table name="dim_tingkatan" schema="dwbi"/>        
+        <Level name="Tingkatan" column="tingkatan" uniqueMembers="true"/>        
+    </Hierarchy>
+</Dimension>
+
+<Dimension name="Jenis Kerjasama" foreignKey="sk_jenis_kerjasama">
+    <Hierarchy hasAll="true" allMemberName="All Jenis Kerjasama" primaryKey="sk_jenis_kerjasama">
+        <Table name="dim_jenis_kerjasama" schema="dwbi"/>        
+        <Level name="Jenis" column="jenis_kerjasama" uniqueMembers="true"/>     
+    </Hierarchy>
+</Dimension>
+
+<Dimension name="Satker" foreignKey="sk_satker">
+    <Hierarchy hasAll="true" allMemberName="All Satker" primaryKey="sk_satker">
+        <Table name="dim_satker" schema="dwbi"/>        
+        <Level name="Fakultas" column="fakultas"/> 
+    </Hierarchy>
+</Dimension>
+
+<Dimension name="Sumber Pendanaan" foreignKey="sk_sumber_pendanaan">
+    <Hierarchy hasAll="true" allMemberName="All Pendanaan" primaryKey="sk_sumber_pendanaan">
+        <Table name="dim_sumber_pendanaan" schema="dwbi"/>        
+        <Level name="Sumber Pendanaan" column="nama_sumber_pendanaan"/>        
+    </Hierarchy>
+</Dimension>
+    
+    <Measure name="Anggaran" column="anggaran" aggregator="avg" formatString="#,###"/>
+    <Measure name="Durasi Kerjasama" column="durasi_kerjasama" aggregator="sum" formatString="#,###"/>
+  </Cube>
+
+</Schema>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataSources>
+
+  <DataSource>
+    <DataSourceName>PostgresDW</DataSourceName>
+    <DataSourceDescription>Data Warehouse PostgreSQL</DataSourceDescription>
+
+    <!-- XMLA endpoint -->
+    <URL>http://localhost:8081/mondrian/xmla</URL>
+
+    <DataSourceInfo>
+      Provider=mondrian;
+      Jdbc=jdbc:postgresql://db:5432/foodmart;
+      JdbcUser=postgres;
+      JdbcPassword=postgres;
+      JdbcDrivers=org.postgresql.Driver;
+      Catalog=file:/opt/mondrian/schema/FoodMart.xml;
+    </DataSourceInfo>
+
+    <ProviderName>Mondrian</ProviderName>
+    <ProviderType>MDP</ProviderType>
+    <AuthenticationMode>Unauthenticated</AuthenticationMode>
+  </DataSource>
+
+</DataSources>

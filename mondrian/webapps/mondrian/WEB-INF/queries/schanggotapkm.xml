@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<Schema name="schanggotapkm" description="Fakta Anggota Pengabdian">
+<!--
+  == This software is subject to the terms of the Eclipse Public License v1.0
+  == Agreement, available at the following URL:
+  == http://www.eclipse.org/legal/epl-v10.html.
+  == You must accept the terms of that agreement to use this software.
+  ==
+  == Copyright (C) 2000-2005 Julian Hyde
+  == Copyright (C) 2005-2011 Pentaho and others
+  == All Rights Reserved.
+  -->
+
+<!-- Shared dimensions -->
+
+<!-- anggota PkM -->
+<Cube name="schanggotapkm" description="Fakta Anggota Pengabdian" defaultMeasure="jumlah_partisipasi">
+    <Table name="fact_anggota_pkm" schema="dwbi"/>
+
+  <Dimension name="Semester" foreignKey ="sk_semester">
+      <Hierarchy hasAll="true" allMemberName="All semester" primaryKey ="sk_semester">
+          <Table name="dim_semester" schema="dwbi"/>      
+          <Level name="Periode" column="periode"/>
+          <Level name="Semester" column="nama_semester"/>
+      </Hierarchy>
+  </Dimension>
+
+<Dimension name="Peran" foreignKey="sk_peran">
+    <Hierarchy hasAll="true" allMemberName="All Peran" primaryKey="sk_peran">
+        <Table name="dim_peran" schema="dwbi"/>        
+        <Level name="Nama Peran" column="nama_peran"/>        
+    </Hierarchy>
+</Dimension>
+
+<Dimension name="Kegiatan PKM" foreignKey="sk_keg_pkm">
+    <Hierarchy hasAll="true" allMemberName="All Kegiatan" primaryKey="sk_keg_pkm">
+        <Table name="dim_keg_pkm" schema="dwbi"/>        
+        <Level name="Jenis" column="jenis"/>
+        <Level name="Judul Kegiatan" column="judul_kegiatan" uniqueMembers="false"/>
+        
+    </Hierarchy>
+</Dimension>
+
+<Dimension name="Dosen" foreignKey="sk_dosen">
+    <Hierarchy hasAll="true" allMemberName="All Dosen" primaryKey="sk_dosen">
+        <Table name="dim_dosen" schema="dwbi"/>        
+        <Level name="Status Dosen" column="status_dosen"/>
+        <Level name="Nama Dosen" column="nama_dosen"/>        
+    </Hierarchy>
+</Dimension>
+    
+    <Measure name="Jumlah Partisipasi" column="jumlah_partisipasi" aggregator="sum" formatString="#,###"/>
+    <Measure name="Total sebagai Ketua" column="is_ketua" aggregator="sum" formatString="#,###"/>
+  </Cube>
+
+</Schema>
